@@ -45,8 +45,9 @@ class Logger:
             else:
                 self.id = id
 
-            self.stream_logs = open('/mnt/logs/' + self.id + '_logs.log', 'a')
-            self.stream_errors = open('/mnt/logs/' + self.id + '_errors.log', 'a')
+            directory = os.getenv('OPEN_RUNTIMES_LOGS_DIRECTORY', '/mnt/logs')
+            self.stream_logs = open(directory + '/' + self.id + '_logs.log', 'a')
+            self.stream_errors = open(directory + '/' + self.id + '_errors.log', 'a')
 
     def write(
         self,
