@@ -40,37 +40,37 @@ class RuntimeResponse:
     def binary(
         self,
         bytes_data: bytes,
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeOutput:
-        return RuntimeOutput(bytes_data, status_code, headers if headers is not None else {})
+        return RuntimeOutput(bytes_data, statusCode, headers if headers is not None else {})
 
     def text(
         self,
         body: str,
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeOutput:
-        return self.binary(body.encode('utf-8'), status_code, headers)
+        return self.binary(body.encode('utf-8'), statusCode, headers)
 
     def send(
         self,
         body: str,
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeOutput:
-        return self.text(body, status_code, headers)
+        return self.text(body, statusCode, headers)
 
     def json(
         self,
         obj: Any,
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeOutput:
         if headers is None:
             headers = {}
         headers['content-type'] = 'application/json'
-        return self.text(json.dumps(obj, separators=(',', ':')), status_code, headers)
+        return self.text(json.dumps(obj, separators=(',', ':')), statusCode, headers)
 
     def empty(self) -> RuntimeOutput:
         return self.text('', 204, {})
@@ -78,18 +78,18 @@ class RuntimeResponse:
     def redirect(
         self,
         url: str,
-        status_code: int = 301,
+        statusCode: int = 301,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeOutput:
         if headers is None:
             headers = {}
         headers['location'] = url
-        return self.text('', status_code, headers)
+        return self.text('', statusCode, headers)
 
     def sendStream(
         self,
         source: Union[Iterable[Union[str, bytes]], AsyncIterable[Union[str, bytes]]],
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeStreamOutput:
-        return RuntimeStreamOutput(source, status_code, headers if headers is not None else {})
+        return RuntimeStreamOutput(source, statusCode, headers if headers is not None else {})

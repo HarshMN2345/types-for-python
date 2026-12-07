@@ -46,8 +46,9 @@ class Logger:
                 self.id = id
 
             directory = os.getenv('OPEN_RUNTIMES_LOGS_DIRECTORY', '/mnt/logs')
-            self.stream_logs = open(directory + '/' + self.id + '_logs.log', 'a')
-            self.stream_errors = open(directory + '/' + self.id + '_errors.log', 'a')
+            if directory:
+                self.stream_logs = open(directory + '/' + self.id + '_logs.log', 'a')
+                self.stream_errors = open(directory + '/' + self.id + '_errors.log', 'a')
 
     def write(
         self,
@@ -98,8 +99,9 @@ class Logger:
 
         self.enabled = False
 
-        self.stream_logs.close()
-        self.stream_errors.close()
+        if self.stream_logs is not None:
+            self.stream_logs.close()
+            self.stream_errors.close()
 
     def override_native_logs(self) -> None:
         sys.stderr = sys.stdout = self.custom_std = StringIO()
