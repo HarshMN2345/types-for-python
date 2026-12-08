@@ -89,7 +89,7 @@ class RuntimeResponse:
     def sendStream(
         self,
         source: Union[Iterable[Union[str, bytes]], AsyncIterable[Union[str, bytes]]],
-        status_code: int = 200,
+        statusCode: int = 200,
         headers: Optional[Dict[str, str]] = None,
     ) -> RuntimeStreamOutput:
-        return RuntimeStreamOutput(source, status_code, headers if headers is not None else {})
+        return RuntimeStreamOutput(source, statusCode, headers if headers is not None else {})
